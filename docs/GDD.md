@@ -111,23 +111,38 @@ The save is written after each solve, each archive opened, each sound toggle and
 
 ## 12. Retrospective (2026-12-29, submission time)
 
-This retrospective is written before App Store review; only local, CI and App Store Connect read-back facts are recorded, no user analytics exist yet.
+This retrospective is written before App Store review; only local, CI and App Store Connect read-back facts are recorded. No user analytics, retention or conversion data exist yet because the app has not shipped.
 
 ### What worked
-- Starting from the Book 03 checklist, the generator writes strict-JSON-validated archives and tests the wrong-token, wrong-option, validator, one-line and restored paths on every one of the 80 files (3,564 checks).
-- All three screenshot resolutions were produced before composing store frames, so the first local compose and page validation succeeded without a missing-directory failure.
-- The UI uses one procedural draw pass and a single buttons/token_rect map. Pointer-path screenshot capture verified both token hit rects and option buttons at every resolution.
+- Starting from the Book 03 checklist, the generator writes strict-JSON-validated archives and tests the wrong-token, wrong-option, validator, one-line and restored paths on every one of the 80 files (3,564 checks, 0 fails). UI smoke is 296 checks, 0 fails.
+- All three screenshot resolutions were produced before composing store frames, so the first local compose and page validation succeeded without the missing-directory failure seen in Book 03. The first CI run (`52464084336`) was green.
+- The UI uses one procedural draw pass and a single buttons/token_rect map. Pointer-path screenshot capture verified both token hit rects and option buttons at every resolution (`pointer_ok=true`).
 - Text was kept to 31 characters per code line; the editor remains readable without wrapping at 360 px. Non-ASCII content is blocked by the page/asset gate.
+- The archive workflow was written with a `concurrency` group before the first dispatch; run `52465388655` got a runner and passed on `xcode-27` on the first attempt. Build 1 reached `VALID` and was bound to version 1.0 on the first try.
+- Keeping `whatsNew` out of the initial version-localization PATCH avoided the Book 03 409 failure: description (2,306), keywords (82), promotional text (166), support URL and marketing URL all read back correct.
 
-### What to watch
-- The title screen line-number caption and two right-aligned captions were clipped on the first capture pass; fixed before the accepted captures.
-- The archive workflow must include a concurrency group so a queued xcode-27 run can be superseded cleanly if re-dispatched.
-- ASC metadata should be patched in narrow field groups and read back field by field; never bundle whatsNew before a build is attached.
+### What hurt and the concrete fix
+- Even after build 1 was bound, PATCH `whatsNew` on version 1.0 returned `409 STATE_ERROR: Attribute 'whatsNew' cannot be edited at this time`. Submission succeeded without it and the field stays empty. Next book: treat `whatsNew` as optional for a first 1.0 release; do not block submission on it, and if a "what's new" text is desired, check whether it must be written after the version leaves `PREPARE_FOR_SUBMISSION`.
+- GitHub Pages root and support URLs occasionally timed out on first read while Pages was still propagating, then returned 200. Next book: probe each URL three times and report 404 only after a real HTTP response, never after a transient TLS/timeout error.
+- GitHub Actions artifact download through the API returns 302 and drops the Authorization header on redirect, giving 403 with plain urllib. Next book: download with `curl.exe -sSL --config -` using a header config on stdin, or use the artifact API with `-L`.
+- The setting screenshot's small `DAILY ALERTS` text appears as 0 while UI smoke and the recording driver report daily progress 1 after solving the daily file. The submitted build is unaffected; next book verify every progress caption from the same saved state at capture time.
+- Prompt asked for a 9+ age target, but the truthful content questionnaire produced 4+ and that is what was submitted. Record actual questionnaire output, not the plan value.
+- The recording driver calls the game's own UI methods (`_on_button`, `_tap_token`, `_choose_option`) rather than raw OS touches; pointer hit-testing remains covered by UI smoke and capture.
+
+### Facts to carry forward
+- App `6853492484`, bundle `com.lixing.compileerrorsonespace`, SKU `onespace-ios-001`, name `Compile Errors: One Space`, subtitle `Find the Broken Token`.
+- Submitted version 1.0 `8c534310-c734-4179-8d5e-cb4ca94c9b02`; build 1 `8672ebce-c0f8-4006-8783-e4905a38a95b` (`VALID`, min iOS 16.0, `usesNonExemptEncryption=False`), bound to the version.
+- Submission `91d22ee4-8378-4c8b-b81a-b076e555f746` entered `WAITING_FOR_REVIEW` at `2026-12-29T06:48:14.95Z`; item `OTFkMjJlZTQtODM3OC00YzhiLWI4MWEtYjA3NmU1NTVmNzQ2fDZ8ODk5MTk2NTU2`.
+- Repository `lm203688/one-space`, initial commit `10e33a49e04ec5a83a61d99f1659f4355c79ca74`; Pages root, privacy and support HTTP 200; CI run `52464084336` success; Pages build run `52464079199` success.
+- Store: 8 iPhone 1320x2868 + 6 iPad 2064x2752 screenshots all `COMPLETE`; USD 3.99; GAMES / GAMES_PUZZLE / GAMES_BOARD; 4+; copyright `2026 Xing Li`; App Privacy published as Data Not Collected; availability 174 of 175 territories with mainland China off.
+- Archive workflow `followdeck-ios/.github/workflows/onespace-ios-archive.yml`, run `52465388655` success on `xcode-27`.
+- Review recording: `onespace-1.0-review-recording.mp4`, 720x1280, 20 fps, H.264, 76.40 s, 1,518,515 bytes, MD5 `9df506e4be5d2d44c977f33b61784466`; ASC attachment `95e3edd9-8db5-4b25-b788-b0e0f2774922` `COMPLETE`; review notes 3,156 chars including the recording section.
 
 ### Acceptance thresholds inherited for Book 05 (Three Pages)
-1. Rule tests >= 1,000 checks and 0 fails; UI smoke covers every button and transition.
-2. Three-resolution captures with pointer hit-test ok=true before store composition; no clipped captions.
-3. English-only ASCII gate across scripts, data, pages and tools; 8 gallery shots; 14 store frames measured.
-4. Pages root/privacy/support HTTP 200; Data Not Collected published; 174 territories with mainland China excluded; price per plan; age rating truthful to content.
-5. Build VALID and bound; review recording COMPLETE; review notes under 4,000 characters; submission WAITING_FOR_REVIEW.
-6. On READY_FOR_SALE, run the Windows local backup and update the backup manifest plus verification JSON.
+1. Rule tests >= 1,000 checks and 0 fails; UI smoke covers every button and transition, including every progress caption shown on screen.
+2. Three-resolution captures in CI before store composition, with pointer hit-test `ok=true` and no clipped captions; composer fails clearly if any directory is short.
+3. English-only ASCII gate across scripts, data, pages and tools; 8 gallery shots; 14 store frames measured for overflow at production size.
+4. Metadata PATCH split into narrow groups; never include `whatsNew` pre-submission; read back every field and price; Pages root/privacy/support probed until a real HTTP status, all 200; Data Not Collected published; 174 territories with mainland China off; price per plan; age rating set from the truthful questionnaire.
+5. Archive workflow includes `concurrency`; if no runner within ~8 minutes re-dispatch once; verify a single successful build upload, `VALID` and bound before recording and notes.
+6. Review recording trimmed to content (no leading/trailing black), `COMPLETE`, notes under 4,000 chars including recording section; submission `WAITING_FOR_REVIEW`.
+7. On `READY_FOR_SALE`, run the Windows local backup to `C:\Users\xing\Desktop\应用\游戏\iOS游戏备份\` for the new book (source, captures, store frames, metadata, pages, release artifacts; exclude `.git`, `.godot`, build caches and all credentials) and update `备份清单.md` / `备份校验.json`.

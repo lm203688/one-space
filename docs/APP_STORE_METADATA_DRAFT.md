@@ -1,16 +1,16 @@
 # App Store Metadata - Compile Errors: One Space (v1.0)
 
-- App name (24/30): Compile Errors: One Space
-- Subtitle (22/30): Find the Broken Token
+- App name (25/30): Compile Errors: One Space
+- Subtitle (21/30): Find the Broken Token
 - Bundle ID: com.lixing.compileerrorsonespace
 - SKU: onespace-ios-001
-- Primary category: GAMES / PUZZLE / BOARD
+- Primary category: GAMES / GAMES_PUZZLE / GAMES_BOARD
 - Price: USD 3.99
 - Min OS: iOS 16.0
 - Supply: 174 territories, mainland China excluded
 - Language: English only
 - Privacy label: Data Not Collected
-- Age rating: truthful App Store questionnaire; content has no violence, horror, mature themes or gambling (expected 4+)
+- Age rating: truthful App Store questionnaire; content has no violence, horror, mature themes or gambling (actual 4+)
 
 ## Promotional text (166/170)
 
@@ -59,7 +59,7 @@ puzzle,json,config,syntax,code,debug,logic,terminal,typo,offline,minimal,geek,te
 - iPhone 6.9 inch: store/iphone-01.png .. iphone-08.png (1320x2868)
 - iPad 13 inch: store/ipad-01.png .. ipad-06.png (2064x2752)
 
-## Review Notes (to finalize after recording attachment)
+## Review Notes (finalized, 3,156 chars, recording section attached)
 
 Standard 2.1 answers:
 1. No login or account of any kind; all 80 archives, 6 shifts, 8 codex entries and today's daily alert are immediately accessible offline from START SHIFT / DAILY ALERT / ERROR CODEX. No user-generated content, communication, ads, subscriptions, in-app purchases or links out of the app.
@@ -72,14 +72,20 @@ Standard 2.1 answers:
 
 ## Submission checklist
 
-- [ ] GitHub repo pushed, Pages live, CI green
-- [ ] ASC app record created, bundle ID registered
-- [ ] Metadata fields written and read back
-- [ ] Price USD 3.99 set, availability 174 with CHN excluded
-- [ ] App Privacy published Data Not Collected
-- [ ] Build 1 VALID and bound to version 1.0
-- [ ] 8 iPhone + 6 iPad screenshots COMPLETE
-- [ ] Review recording attached COMPLETE, notes finalized
-- [ ] Review submission WAITING_FOR_REVIEW
-- [ ] Retrospective recorded in GDD and skill log
+- [x] GitHub repo pushed, Pages live, CI green
+- [x] ASC app record created, bundle ID registered
+- [x] Metadata fields written and read back
+- [x] Price USD 3.99 set, availability 174 with CHN excluded
+- [x] App Privacy published Data Not Collected
+- [x] Build 1 VALID and bound to version 1.0
+- [x] 8 iPhone + 6 iPad screenshots COMPLETE
+- [x] Review recording attached COMPLETE, notes finalized
+- [x] Review submission WAITING_FOR_REVIEW
+- [x] Retrospective recorded in GDD and skill log
 - [ ] Local Windows backup on READY_FOR_SALE
+## Submission facts (2026-12-29)
+
+- App Apple ID `6853492484`; version 1.0 `8c534310-c734-4179-8d5e-cb4ca94c9b02`; build 1 `8672ebce-c0f8-4006-8783-e4905a38a95b` VALID and bound.
+- Review submission `91d22ee4-8378-4c8b-b81a-b076e555f746` is `WAITING_FOR_REVIEW` since `2026-12-29T06:48:14.95Z`.
+- Review recording `onespace-1.0-review-recording.mp4` attached as `95e3edd9-8db5-4b25-b788-b0e0f2774922` COMPLETE.
+- `whatsNew` is empty: PATCH returned 409 STATE_ERROR at this stage; not required for approval.
