@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support - One Space</title>
+<style>
+  @font-face { font-family:"Space Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Space Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  @font-face { font-family:"Space Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#070b18; --bg2:#0e1a36; --panel:rgba(15,25,48,.88); --line:rgba(54,80,125,.62); --cyan:#67e8f9; --teal:#5eead4; --amber:#ffc857; --red:#ff4d5f; --text:#e7eefb; --muted:#8ea3c6; --dim:#566b90; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 82% 0%, rgba(255,77,95,.15), transparent 65%), radial-gradient(600px 420px at 4% 30%, rgba(103,232,249,.10), transparent 65%), linear-gradient(180deg,#070b18,#0e1a36 55%,#070b18); color:var(--text); font-family:"Space Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--cyan); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(7,11,24,.9); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Space Mono",monospace; font-weight:400; letter-spacing:.06em; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); }
+  .brand small { display:block; font-size:9px; letter-spacing:.2em; color:var(--cyan); }
+  header nav { margin-left:auto; display:flex; gap:18px; font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--cyan); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--cyan); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:var(--text); }
+  .lede { font-size:18px; color:#c6d5ee; margin:0 0 24px; }
+  .contact { border:1px solid rgba(255,200,87,.55); background:linear-gradient(135deg, rgba(255,200,87,.12), rgba(15,25,48,.88)); padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); padding:20px 24px; margin:0 0 14px; position:relative; }
+  .faq::before { content:attr(data-q); position:absolute; right:18px; top:18px; font-family:"Space Mono",monospace; font-size:11px; color:var(--dim); letter-spacing:.1em; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:var(--text); padding-right:56px; }
+  .faq p { margin:0 0 10px; color:#c6d5ee; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#c6d5ee; } .faq li { margin-bottom:6px; } .faq li b { color:var(--cyan); }
+  code { font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace; color:var(--amber); background:rgba(255,200,87,.08); padding:1px 5px; border:1px solid rgba(255,200,87,.16); }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:#d8e6fb; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="One Space icon"><span>ONE SPACE<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Put the cursor on the fault.</h1>
+  <p class="lede">One Space is a solo offline puzzle game. If an archive will not close or a token looks wrong, start here. Most answers are in the validator line, the Error Codex or a second careful read.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version, the archive number or daily date, and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq" data-q="01"><h2>How do I close an archive?</h2>
+    <p>Each archive shows a small JSON-style configuration file in the editor. Exactly one token is broken: it might be a string missing its closing quote, a doubled comma, a missing comma or colon, a wrong bracket, a misspelled key, a misspelled literal or a stray semicolon. Tap the broken token in the code, then tap the exact replacement in the PATCH CURSOR dock. If both are right, the file parses clean, the archive closes and the service comes back.</p>
+  </div>
+  <div class="faq" data-q="02"><h2>What do ONE-LINE FIX and RESTORED mean?</h2>
+    <p>Close an archive on your first repair with no wrong tokens, no wrong replacements and no validator, and you earn ONE-LINE FIX. If you used the validator or made a miss, the archive still closes and counts toward progress with the RESTORED rating. Replaying a RESTORED archive cleanly upgrades it to ONE-LINE FIX.</p>
+  </div>
+  <div class="faq" data-q="03"><h2>What does RUN VALIDATOR do?</h2>
+    <p>The validator reports the first syntax fault it finds as a line and column, for example <code>line 08, col 05: expected ':'</code>. In the editor, that line is tinted red and its line number turns red. The validator never names the token and never suggests the repair; you still have to read the line and choose the right token and replacement. Using it does not add a miss, but it does turn a would-be ONE-LINE FIX into RESTORED.</p>
+  </div>
+  <div class="faq" data-q="04"><h2>What happens when I tap a wrong token or wrong repair?</h2>
+    <p>One miss is added, the editor shakes, the chosen token flashes red and the cursor clears. Your configuration text is never changed and there is no fail screen, no life limit and no timer. Just read the line again and tap the token you believe is broken.</p>
+  </div>
+  <div class="faq" data-q="05"><h2>How many archives, shifts and faults are there?</h2>
+    <p>There are 80 campaign archives across six shifts: <b>Night Shift</b> (12), <b>Change Window</b> (14), <b>Monitoring</b> (14), <b>Review</b> (14), <b>Gray Release</b> (14) and <b>Recovery</b> (12). Every archive contains exactly one corrupted token and exactly one correct repair among three choices. The Error Codex catalogues eight fault types: missing quote, extra comma, missing comma, wrong bracket, misspelled key, bad literal, missing colon and stray semicolon.</p>
+  </div>
+  <div class="faq" data-q="06"><h2>What is the Daily Alert?</h2>
+    <p>One seeded daily archive for each calendar date, the same for every player. It uses files and faults from across the shifts. Closing it marks that date with your rating; there is no streak, no timer and no penalty for missing a day. The 366 dates include February 29. You can replay today's alert after closing it to see your stored result.</p>
+  </div>
+  <div class="faq" data-q="07"><h2>Are these real configuration files or real companies?</h2>
+    <p>No. Every file, service name, team name, region, pager alert and incident in One Space is original fiction written for the game. None of it refers to a real company, service, person, network or incident. The game only asks you to repair ordinary syntax mistakes in made-up config text; it does not teach attacks, exploits or intrusion methods.</p>
+  </div>
+  <div class="faq" data-q="08"><h2>Does the game need an internet connection or an account?</h2>
+    <p>No. One Space is fully offline. It has no ads, no in-app purchases, no subscriptions and no account. Progress is stored in one local file on your device, and SETTINGS lets you erase it after a second confirming tap within three seconds. You can also switch synthetic sound effects on or off in SETTINGS.</p>
+  </div>
+  <div class="faq" data-q="09"><h2>Accessibility and readability</h2>
+    <p>The editor uses a high-contrast monospaced palette on midnight indigo: keys are cyan, strings amber, literals pink and structural brackets pale grey, so most syntax classes are distinguishable by shape and placement as well as colour. A fault is never signalled by colour alone: the selected token gets an amber box, the validator line gets a red bar, a wrong token flashes and the archive status is written as UNPATCHED or RESTORED. Text is rendered at device resolution and sound is optional.</p>
+  </div>
+  <div class="faq" data-q="10"><h2>I think an archive has no valid repair. What should I do?</h2>
+    <p>Every archive is generated with exactly one corrupted token and three candidate replacements; the repaired text is validated as strict JSON before release. The rule engine is re-checked by thousands of automated assertions before each build. If you believe an archive cannot be closed, email the archive number, the daily date if applicable, and a screenshot; please do not keep guessing through it.</p>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 One Space / Compile Errors: Volume II</span><span><a href="index.html">Home</a> / <a href="privacy.html">Privacy</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

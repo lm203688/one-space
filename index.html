@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: One Space - a midnight syntax-repair puzzle for iPhone and iPad. Eighty fictional config files, one broken token each. Find the fault, choose the exact repair, bring the service back. Offline, premium, no ads, no in-app purchases.">
+<title>One Space - A Midnight Syntax-Repair Puzzle</title>
+<style>
+  @font-face { font-family:"Space Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Space Lato"; src:url("web/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Space Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Space Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"Space Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#070b18; --bg2:#0e1a36; --panel:rgba(15,25,48,.86); --panel2:rgba(22,35,65,.82); --line:rgba(54,80,125,.62);
+    --cyan:#67e8f9; --teal:#5eead4; --amber:#ffc857; --red:#ff4d5f; --red-soft:#ff8b96; --violet:#c4b5fd; --text:#e7eefb; --muted:#8ea3c6; --dim:#566b90; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Space Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--cyan); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(760px 520px at 86% 0%, rgba(255,77,95,.16), transparent 64%),
+    radial-gradient(680px 520px at 4% 28%, rgba(103,232,249,.11), transparent 66%),
+    radial-gradient(880px 620px at 50% 96%, rgba(94,234,212,.07), transparent 68%),
+    linear-gradient(180deg, #070b18 0%, #0e1a36 50%, #070b18 100%); }
+  .grid { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.55; background-image:
+    linear-gradient(rgba(24,40,78,.55) 1px, transparent 1px), linear-gradient(90deg, rgba(24,40,78,.55) 1px, transparent 1px);
+    background-size:48px 48px; mask-image:linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.3) 55%, rgba(0,0,0,.85)); -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.3) 55%, rgba(0,0,0,.85)); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(7,11,24,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.06em; color:var(--text); font-family:"Space Mono",monospace; }
+  .brand img { width:38px; height:38px; border-radius:10px; border:1px solid var(--line); box-shadow:0 0 18px rgba(103,232,249,.22); }
+  .brand span small { display:block; font-size:9px; letter-spacing:.22em; color:var(--cyan); font-weight:400; font-family:"Space Mono",monospace; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; letter-spacing:.08em; font-family:"Space Mono",monospace; }
+  nav.top a { color:var(--muted); text-transform:uppercase; } nav.top a:hover { color:var(--cyan); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; padding:70px 22px 50px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--cyan); }
+  .kicker::before { content:""; width:28px; height:3px; background:var(--red); }
+  h1.title { margin:16px 0 4px; font-size:clamp(58px,8.6vw,108px); line-height:.86; letter-spacing:.005em; font-weight:900; color:var(--text); text-shadow:0 0 36px rgba(103,232,249,.16); }
+  h1.title span { display:block; color:var(--cyan); }
+  .alert-line { display:flex; align-items:center; gap:9px; margin:18px 0 10px; font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.06em; color:var(--red-soft); }
+  .alert-line i { width:8px; height:8px; border-radius:50%; background:var(--red); box-shadow:0 0 12px var(--red); display:inline-block; }
+  .lede { margin:0 0 22px; max-width:580px; color:#c6d5ee; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(15,25,48,.78); padding:5px 12px; font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#d8e6fb; }
+  .chips li.c { border-color:rgba(103,232,249,.65); color:var(--cyan); } .chips li.r { border-color:rgba(255,77,95,.7); color:var(--red-soft); } .chips li.a { border-color:rgba(255,200,87,.62); color:var(--amber); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 22px; font-family:"Space Mono",monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--cyan); }
+  .btn.primary { background:var(--teal); color:#06101c; border-color:var(--teal); box-shadow:0 0 26px rgba(94,234,212,.18); font-weight:400; }
+  .btn.ghost { color:var(--cyan); background:rgba(103,232,249,.05); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-family:"Space Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:16px; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:6% -6%; background:radial-gradient(circle, rgba(103,232,249,.18), rgba(255,77,95,.10) 56%, transparent 72%); filter:blur(24px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:16px; border:1px solid rgba(103,232,249,.55); box-shadow:0 0 0 1px rgba(255,77,95,.24), 0 22px 54px rgba(0,0,0,.62); }
+  .hero-art img.shift { margin-bottom:32px; border-color:rgba(255,200,87,.6); }
+  section { padding:54px 0; }
+  .section-head { margin-bottom:24px; }
+  .section-head .eyebrow { font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--cyan); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.3vw,48px); line-height:1.04; letter-spacing:.01em; font-weight:900; color:var(--text); }
+  .section-head p { margin:0; color:var(--muted); max-width:830px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.28); position:relative; }
+  .panel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--cyan); opacity:.7; }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--cyan); } .loop .panel p { margin:0; color:#c6d5ee; font-size:15px; }
+  .loop .num { font-family:"Space Mono",monospace; display:inline-block; padding:2px 7px; color:var(--bg); background:var(--cyan); font-size:13px; margin-bottom:10px; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:var(--text); }
+  .copy p { color:#c6d5ee; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#c6d5ee; } .copy li { margin-bottom:8px; } .copy li b { color:var(--cyan); }
+  .copy .eyebrow { font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--cyan); }
+  .phone { width:min(320px,72vw); margin:0 auto; border-radius:26px; padding:9px; border:1px solid rgba(103,232,249,.55); background:linear-gradient(180deg, rgba(22,35,65,.96), rgba(7,11,24,.98)); box-shadow:0 26px 64px rgba(0,0,0,.6), 0 0 46px rgba(103,232,249,.08); }
+  .phone img { display:block; width:100%; height:auto; border-radius:18px; border:1px solid rgba(7,11,24,.9); }
+  .shift-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .shift { border:1px solid var(--line); background:var(--panel2); padding:16px 16px 14px; position:relative; }
+  .shift span { font-family:"Space Mono",monospace; display:block; color:var(--dim); font-size:11px; letter-spacing:.12em; }
+  .shift b { display:block; color:var(--text); font-size:17px; margin:3px 0 5px; }
+  .shift small { color:var(--muted); font-size:13px; }
+  .shift.c1 { border-top:2px solid var(--cyan); } .shift.c2 { border-top:2px solid var(--teal); } .shift.c3 { border-top:2px solid var(--amber); }
+  .shift.c4 { border-top:2px solid var(--violet); } .shift.c5 { border-top:2px solid #fb923c; } .shift.c6 { border-top:2px solid #fb7185; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); background:rgba(15,25,48,.7); }
+  .stat b { display:block; font-family:"Space Mono",monospace; font-size:32px; color:var(--cyan); line-height:1; font-weight:400; } .stat span { font-family:"Space Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(15,25,48,.74); padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border:1px solid rgba(103,232,249,.22); } .gallery figcaption { padding:8px 4px 3px; font-family:"Space Mono",monospace; font-size:11px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--cyan); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#c6d5ee; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .modes .panel:nth-child(2)::before { background:var(--amber); } .modes .panel:nth-child(3)::before { background:var(--teal); }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:660px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#d8e6fb; font-weight:600; }
+  code { font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace; color:var(--amber); background:rgba(255,200,87,.08); padding:1px 5px; border:1px solid rgba(255,200,87,.16); }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .shift-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:11px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div><div class="grid"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="One Space icon"><span>ONE SPACE<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav class="top"><a href="#how">How it plays</a><a href="#shifts">Six shifts</a><a href="#gallery">Screens</a><a href="#daily">Daily alert</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Compile Errors / Volume II / Book 04</div>
+    <h1 class="title">ONE<span>SPACE</span></h1>
+    <div class="alert-line"><i></i>02:17 - PAGER ALERT - SERVICE DOWN</div>
+    <p class="lede">A config file stopped the whole platform. One token is wrong: a missing quote, a doubled comma, a closing bracket facing the wrong way. Put the cursor on that token, choose the exact repair, and bring the service back. Eighty midnight archives, one bad token each.</p>
+    <ul class="chips"><li class="c">80 fault archives</li><li class="a">6 shifts</li><li class="r">8 syntax faults</li><li>Daily alert</li><li>Offline</li></ul>
+    <div class="actions"><a class="btn primary" href="#gallery">See the terminal</a><a class="btn ghost" href="support.html">Support</a></div>
+    <p class="soon">Coming soon to the App Store / premium / no ads / no in-app purchases</p>
+  </div>
+  <div class="hero-art">
+    <img src="web/shots/shot-02.jpg" alt="Archive editor showing a broken JSON config">
+    <img class="shift" src="web/shots/shot-04.jpg" alt="One-line fix result screen">
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">How it plays</div><h2>One broken token. Eighty files. No second line to touch.</h2><p>Every archive is a small fictional configuration file. Exactly one token was corrupted. Tap the token, choose its replacement from three candidates, and the parser accepts the file. There are no lives, no timer and no dead ends.</p></div>
+  <div class="loop">
+    <div class="panel"><div class="num">01</div><h3>Read the file</h3><p>Keys glow cyan, strings amber, literals pink. One token breaks the pattern: an open quote that never closes, a stray semicolon, a misspelled key that looks almost right. Tap the token where the fault lives.</p></div>
+    <div class="panel"><div class="num">02</div><h3>Choose the repair</h3><p>Three replacement tokens appear in the patch dock. Only one restores valid syntax. A wrong token or a wrong replacement counts as a miss and clears the cursor; nothing is changed on disk.</p></div>
+    <div class="panel"><div class="num">03</div><h3>Bring the service back</h3><p>When the file parses clean, the archive closes. First try with no validator earns ONE-LINE FIX. A revealed line still clears as RESTORED. Every fault you meet is logged in the Error Codex.</p></div>
+  </div>
+  <div class="stat-row"><div class="stat"><b>80</b><span>Fault archives</span></div><div class="stat"><b>6</b><span>Midnight shifts</span></div><div class="stat"><b>8</b><span>Syntax faults</span></div><div class="stat"><b>366</b><span>Daily alerts</span></div></div>
+</div></section>
+
+<section id="shifts"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The six shifts</div><h2>From the first quiet page to full recovery.</h2><p>Every shift adds more keys, deeper blocks and subtler mistakes. Early files fit on one screen; later ones bury the fault in nested objects and arrays.</p></div>
+  <div class="shift-grid">
+    <div class="shift c1"><span>SHIFT 01 / 12 ARCHIVES</span><b>Night Shift</b><small>The first page. Everything looks quiet until it isn't.</small></div>
+    <div class="shift c2"><span>SHIFT 02 / 14 ARCHIVES</span><b>Change Window</b><small>A one-character edit slips past the last pair of eyes.</small></div>
+    <div class="shift c3"><span>SHIFT 03 / 14 ARCHIVES</span><b>Monitoring</b><small>The pager is awake. The config is lying to it.</small></div>
+    <div class="shift c4"><span>SHIFT 04 / 14 ARCHIVES</span><b>Review</b><small>Read every brace the way a tired reviewer should have.</small></div>
+    <div class="shift c5"><span>SHIFT 05 / 14 ARCHIVES</span><b>Gray Release</b><small>Broken nested blocks, one careful patch at a time.</small></div>
+    <div class="shift c6"><span>SHIFT 06 / 12 ARCHIVES</span><b>Recovery</b><small>Bring the whole stack back without touching a second line.</small></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Screens</div><h2>A terminal you can hold.</h2><p>Midnight indigo, alarm red, amber values and a heartbeat trace. Every archive is drawn live at device resolution in a monospaced editor, with syntax colour and a patch dock built for thumbs.</p></div>
+  <div class="gallery">
+    <figure><img src="web/shots/shot-01.jpg" alt="Title screen"><figcaption>One Space</figcaption></figure>
+    <figure><img src="web/shots/shot-02.jpg" alt="Archive 1 fresh"><figcaption>Archive 01 / master.json</figcaption></figure>
+    <figure><img src="web/shots/shot-03.jpg" alt="Token selected"><figcaption>Cursor on the broken token</figcaption></figure>
+    <figure><img src="web/shots/shot-04.jpg" alt="One-line fix"><figcaption>ONE-LINE FIX / file parses clean</figcaption></figure>
+    <figure><img src="web/shots/shot-05.jpg" alt="Validator hint"><figcaption>Validator points to the line</figcaption></figure>
+    <figure><img src="web/shots/shot-06.jpg" alt="Six shifts"><figcaption>The six shifts</figcaption></figure>
+    <figure><img src="web/shots/shot-07.jpg" alt="Error codex"><figcaption>Error Codex / 8 faults</figcaption></figure>
+    <figure><img src="web/shots/shot-08.jpg" alt="Daily alert"><figcaption>Today's daily alert</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap split">
+  <div class="copy">
+    <div class="eyebrow">Daily alert</div>
+    <h3>A fresh broken file at every midnight.</h3>
+    <p>Each calendar date picks its own file, shift and fault from a fixed seed, so every player faces the same alert on the same day. There is no streak to lose and no timer to beat: open it whenever you like, close the alert, and come back tomorrow.</p>
+    <ul><li><b>Error Codex:</b> every fault you identify is catalogued with its symptom and exact fix; eight entries to discover.</li><li><b>One-line fix:</b> a clean first-try repair earns ONE-LINE FIX. Using the validator or missing once still closes the archive as RESTORED.</li><li><b>Quiet by design:</b> one local save file, no account, no analytics, no network.</li></ul>
+  </div>
+  <div class="phone"><img src="web/shots/shot-08.jpg" alt="Daily alert screen"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Built for the hand</div><h2>Small enough for the commute. Sharp enough for a second read.</h2></div>
+  <div class="modes">
+    <div class="panel"><h3>The validator only points</h3><p>Stuck? Tap RUN VALIDATOR. It reports the first fault as <code>line 08, col 05: expected ':'</code> and tints that line. It never tells you which token or which repair; you still have to read it.</p><small>The validator can be used once per archive and costs the perfect rating.</small></div>
+    <div class="panel"><h3>Misses are counted, never fatal</h3><p>A wrong token or wrong replacement shakes the editor and adds one miss. Your file is untouched, your cursor clears, and you can try again immediately. Nothing is timed and there is no fail screen.</p><small>Every archive stays open until you close it.</small></div>
+    <div class="panel"><h3>Play offline, forever</h3><p>No ads, no in-app purchases, no subscriptions and no account. All 80 archives and 366 daily alerts are on the device. Key clicks, alarms and restore tones are synthesized at runtime.</p><small>All configurations and service names are original fiction.</small></div>
+  </div>
+</div></section>
+
+<div class="closing"><h2>One missing quote stopped the platform.</h2><p>No real companies, services or networks appear in One Space. Just eighty fictional files, each waiting for one careful pair of eyes.</p><a class="btn ghost" href="privacy.html">Read the privacy note</a></div>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 One Space / Compile Errors: Volume II</span><span><a href="privacy.html">Privacy</a> / <a href="support.html">Support</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

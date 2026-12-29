@@ -1,0 +1,10 @@
+.godot/
+build/
+*.import
+shots/
+shots_tall/
+shots_wide/
+store/
+web/shots/
+*.pyc
+__pycache__/
